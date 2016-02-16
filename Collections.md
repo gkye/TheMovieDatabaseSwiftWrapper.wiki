@@ -1,8 +1,13 @@
 <table>
-<tbody><tr><td colspan="2"><strong>Required Parameters</strong></td><td colspan="2"><strong>Optional Parameters</strong></td></tr>
-<tr><td colspan="2">api_key</td><td>language</td><td>ISO 639-1 code.</td></tr>
-</tbody></table>
+<tbody>
+<tr><td colspan="3"><strong>Required Parameters</strong></td></tr>
+<tr><td>api_key <code> String!</code></td><td colspan="2">collectionId<code> Int!</code></td></tr>
 
+<tr><td colspan="3"><strong>Optional Parameters</strong></td></tr>
+<tr><td colspan="2">language(ISO 639-1 code) <code> String!</code>
+<td></td>
+</tr>
+</tbody></table>
 
 ## Collection Information
 <p>Get the basic collection information for a specific collection id. You can get the ID needed for this method by making a <a href="#get-%2F3%2Fmovie%2F%7Bid%7D">/movie/{id}</a> request and paying attention to the <code>belongs_to_collection</code> hash.</p>
