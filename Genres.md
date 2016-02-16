@@ -1,4 +1,4 @@
-## Genre List
+### Genre List
 Get the list of movie OR tv genres
 ```swift  
   GenresMDB.genres(apikey, listType: "tv", language: "FR"){
@@ -10,6 +10,7 @@ Get the list of movie OR tv genres
         }
 ```
 
+##Movie List based on genre id
 Get the list of movies for a particular genre by id. By default, only movies with 10 or more votes are included.
 ```swift
 //Get all Western(37) movies, exclude adult movies
