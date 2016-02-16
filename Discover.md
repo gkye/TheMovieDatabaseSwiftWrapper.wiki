@@ -1,4 +1,4 @@
-#### Discover methods have been split into three different classes and multiple functions . <a href="Discover"> Discover </a>, <a href="DiscoverTV"> DiscoverTV </a> and <a href="DiscoverTV"> DiscoverMovie </a>.
+#### Discover methods have been split into three different classes and multiple functions . <a href="Discover"> Discover </a>, <a href="DiscoverTV"> DiscoverTV </a> and <a href="DiscoverMovie"> DiscoverMovie </a>.
 Methods in the <code>Discover</code> class can be used to discover either tv shows or movies.
 Here are some examples.
 
