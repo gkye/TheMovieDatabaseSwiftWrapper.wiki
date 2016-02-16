@@ -1,8 +1,9 @@
-## Company Information
 <table>
 <tbody><tr><td colspan="3"><strong>Required Parameters</strong></td></tr>
 <tr><td colspan="2">api_key <code> String!</code></td><td colspan="2">companyId<code> Int!</code></td></tr>
 </tbody></table>
+
+## Company Information
 This method is used to retrieve all of the basic information about a company.
 ```swift
           CompanyMDB.companyInfo(apikey, companyId: 2){
@@ -16,8 +17,7 @@ This method is used to retrieve all of the basic information about a company.
 ```
 ## Company Movies
 <table>
-<tbody><tr><td colspan="3"><strong>Required Parameters</strong></td></tr>
-<tr><td colspan="2">api_key <code> String!</code></td><td colspan="2">companyId<code> Int!</code></td></tr>
+<tbody>
 <tr><td colspan="3"><strong>Optional Parameters</strong></td></tr>
 <tr><td colspan="2">language <code> String!</code></td><td colspan="2">page<code> Int!</code></td></tr>
 </tbody></table>
