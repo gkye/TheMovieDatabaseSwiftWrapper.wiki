@@ -19,7 +19,7 @@ This method is used to retrieve all of the basic information about a company.
 <table>
 <tbody>
 <tr><td colspan="3"><strong>Optional Parameters</strong></td></tr>
-<tr><td colspan="2">language <code> String!</code></td><td colspan="2">page<code> Int!</code></td></tr>
+<tr><td colspan="2">language <code> String?</code></td><td colspan="2">page<code> Int?</code></td></tr>
 </tbody></table>
 Get the list of movies associated with a particular company.
 ```swift 
