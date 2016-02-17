@@ -50,3 +50,5 @@ Get the videos that have been added to a TV season (trailers, teasers, etc...)
             }
         }
 ```
+
+*Add alternative_titles method
