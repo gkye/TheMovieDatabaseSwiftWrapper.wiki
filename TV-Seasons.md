@@ -1,0 +1,52 @@
+Get the primary information about a TV season by id and its season number
+```swift
+      TVSeasonsMDB.season_number(apikey, tvShowId: 1398, seasonNumber: 1, language: "EN"){
+            apiReturn in
+            let season = apiReturn.MBDBReturn as! TVSeasonsMDB
+            print(season.name)
+            print(season.overview)
+            print(season.episodes[0].name)
+        }
+```
+
+Get the cast and crew credits for a TV show by id and its season number.
+```swift
+    TVSeasonsMDB.season_credits(apikey, tvShowId: 1398, seasonNumber: 1, language: "EN"){
+            apiReturn in
+            let credits = apiReturn.MBDBReturn as! CastCrewMDB
+            print(credits.crew.count)
+            for i in credits.cast {
+                print(i.credit_id)
+            }
+            for i1 in credits.crew {
+                print(i1.job)
+            }
+        }
+        
+```
+
+
+Get the images (posters) that we have stored for a TV season by id and season number.
+```swift
+   
+        //backdrops will be `nil`
+        TVSeasonsMDB.season_images(apikey, tvShowId: 60735, seasonNumber: 1, language: "EN"){
+            apiReturn in
+            let images = apiReturn.MBDBReturn as! ImagesMDB
+            print(images.posters[0].iso_639_1)
+            print(images.posters[0].width)
+            print(images.posters[0].file_path)
+            
+        }
+```
+Get the videos that have been added to a TV season (trailers, teasers, etc...)
+```swift
+            TVSeasonsMDB.season_videos(apikey, tvShowId: 60735, seasonNumber: 1, language: "EN"){
+            apiReturn in
+            let videos = apiReturn.MBDBReturn as! [VideosMDB]
+            for vid in videos {
+                print(vid.site)
+                print(vid.name)
+            }
+        }
+```
