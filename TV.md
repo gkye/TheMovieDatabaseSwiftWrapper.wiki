@@ -103,7 +103,7 @@ Get the list of TV shows that air today. Without a specified timezone, this quer
         }
 ```
 Get the list of top rated TV shows. By default, this list will only include TV shows that have 2 or more votes. This list refreshes every day.
-``swift
+```swift
                 TVMDB.tv_toprated(apikey, page: 1, language: "en"){
                     apiReturn in
                     let tv = apiReturn.MBDBReturn as! [TVMDB]
