@@ -12,7 +12,7 @@ Get the primary information about a TV series by id.
 ```
 Get the alternative titles for a specific show ID.
 ```swift
-        TVMDB.tv_alternativeTitles(apikey, tvShowID: 60735){
+        TVMDB.alternativeTitles(apikey, tvShowID: 60735){
             apiReturn in
             let altTitles = apiReturn.MBDBReturn as! Alternative_TitlesMDB
             print(altTitles.titles[0])
@@ -21,7 +21,7 @@ Get the alternative titles for a specific show ID.
 ```
 Get the cast & crew information about a TV series. Just like the website, this information is from the last season of the series.
 ```swift
-        TVMDB.tv_credits(apikey, tvShowID: 871){
+        TVMDB.credits(apikey, tvShowID: 871){
             apiReturn in
             let credits = apiReturn.MBDBReturn as! CastCrewMDB
             for i in credits.cast {
@@ -34,7 +34,7 @@ Get the cast & crew information about a TV series. Just like the website, this i
 ```
 Get the images (posters and backdrops) for a TV series.
 ```swift
-    TVMDB.tv_images(apikey, tvShowID: 60735, language: "en"){
+    TVMDB.images(apikey, tvShowID: 60735, language: "en"){
             apiReturn in
             let tvImages = apiReturn.MBDBReturn as! ImagesMDB
             print(tvImages.backdrops[0].height)
@@ -43,7 +43,7 @@ Get the images (posters and backdrops) for a TV series.
 ```
 Get the similar TV shows for a specific tv id.
 ```swift
-   TVMDB.tv_similar(apikey, tvShowID: 1398, page: 1, language: "en"){
+   TVMDB.similar(apikey, tvShowID: 1398, page: 1, language: "en"){
             apiReturn in
             if( apiReturn.error == nil){
                 let tv = apiReturn.MBDBReturn as! [TVMDB]
@@ -56,7 +56,7 @@ Get the similar TV shows for a specific tv id.
 ```
 Get the videos that have been added to a TV series (trailers, opening credits, etc...)
 ```swift
-    TVMDB.tv_videos(apikey, tvShowID: 60735, language: "en"){
+    TVMDB.videos(apikey, tvShowID: 60735, language: "en"){
             apiReturn in
             let videos = apiReturn.MBDBReturn as! [VideosMDB]
             for i in videos {
@@ -66,7 +66,7 @@ Get the videos that have been added to a TV series (trailers, opening credits, e
 ```
 Get the latest TV show id.
 ```swift
-   TVMDB.tv_latest(apikey){
+   TVMDB.latest(apikey){
             apiReturn in
             if( apiReturn.error == nil){
                 let tv = apiReturn.MBDBReturn as! TVDetailedMDB
@@ -80,7 +80,7 @@ Get the latest TV show id.
 ```
 Get the list of TV shows that are currently on the air. <br>This query looks for any TV show that has an episode with an air date in the next 7 days.
 ```swift
- TVMDB.tv_ontheair(apikey, page: 1, language: "en"){
+ TVMDB.ontheair(apikey, page: 1, language: "en"){
             apiReturn in
             let tv = apiReturn.MBDBReturn as! [TVMDB]
             print(tv[0].name)
@@ -92,7 +92,7 @@ Get the list of TV shows that are currently on the air. <br>This query looks for
 ```
 Get the list of TV shows that air today. Without a specified timezone, this query defaults to EST (Eastern Time UTC-05:00).
 ```swift
-           TVMDB.tv_airingtoday(apikey, page: 2, language: "en", timezone: "Asia/Baku"){
+           TVMDB.airingtoday(apikey, page: 2, language: "en", timezone: "Asia/Baku"){
             apiReturn in
             let tv = apiReturn.MBDBReturn as! [TVMDB]
             print(tv[0].name)
@@ -104,7 +104,7 @@ Get the list of TV shows that air today. Without a specified timezone, this quer
 ```
 Get the list of top rated TV shows. By default, this list will only include TV shows that have 2 or more votes. This list refreshes every day.
 ```swift
-                TVMDB.tv_toprated(apikey, page: 1, language: "en"){
+                TVMDB.toprated(apikey, page: 1, language: "en"){
                     apiReturn in
                     let tv = apiReturn.MBDBReturn as! [TVMDB]
                     print(tv[0].name)
@@ -115,7 +115,7 @@ Get the list of top rated TV shows. By default, this list will only include TV s
 ```
 Get the list of popular TV shows. This list refreshes every day.
 ```swift
-        TVMDB.tv_popular(apikey, page: 1, language: "en"){
+        TVMDB.popular(apikey, page: 1, language: "en"){
             apiReturn in
             let tv = apiReturn.MBDBReturn as! [TVMDB]
             print(tv[0].name)
