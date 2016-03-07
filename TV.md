@@ -41,6 +41,17 @@ Get the images (posters and backdrops) for a TV series.
             print(tvImages.posters[0].file_path)
         }
 ```
+Get the plot keywords for a specific TV show id.
+```swift
+       TVMDB.keywords(apikey, tvShowID: 1396){
+            apiReturn in
+            let keywords = apiReturn.MBDBReturn as! [KeywordsMDB]
+            for keyword in keywords{
+                print(keyword.id)
+                print(keyword.name)
+            }
+        }
+```
 Get the similar TV shows for a specific tv id.
 ```swift
    TVMDB.similar(apikey, tvShowID: 1398, page: 1, language: "en"){
