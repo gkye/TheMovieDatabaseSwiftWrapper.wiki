@@ -50,5 +50,14 @@ Get the videos that have been added to a TV season (trailers, teasers, etc...)
             }
         }
 ```
-
+Get the external ids that we have stored for a TV season by season number.
+```swift
+   TVSeasonsMDB.externalIDS(apikey, tvShowId: 1396, seasonNumber: 1, language: "en"){
+            apiReturn in
+            let ids = apiReturn.MBDBReturn as! ExternalIdsMDB
+            print(ids.tvdb_id)
+            print(ids.freebase_mid)
+            print(ids.freebase_id)
+        }
+```
 *Add alternative_titles method
