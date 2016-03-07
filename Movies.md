@@ -83,6 +83,18 @@ Get the similar movies for a specific movie id.
             print(movie[0].overview)
         }
 ```
+Get the translations for a specific movie id.
+```swift
+MovieMDB.translations(apikey, movieID: 1396){
+            apiReturn in
+            let translations = apiReturn.MBDBReturn as! [TranslationsMDB]
+            for translation in translations{
+                print(translation.iso_639_1)
+                print(translation.english_name)
+                print(translation.name)
+            }
+        }
+```
 Get the latest movie id.
 ```swift
    MovieMDB.latest(apikey){
