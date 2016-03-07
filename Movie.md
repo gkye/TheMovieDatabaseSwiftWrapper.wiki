@@ -70,3 +70,27 @@ Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
             }
         }
 ```
+
+Get the similar movies for a specific movie id.
+```swift
+      MovieMDB.similar(apikey, movieID: 334, page: 1, language: "en"){
+            relatedMovies in
+            let movie = relatedMovies.MBDBReturn as! [MovieMDB]
+            print(movie[0].title)
+            print(movie[0].original_title)
+            print(movie[0].release_date)
+            print(movie[0].overview)
+        }
+```
+Get the latest movie id.
+```swift
+   MovieMDB.latest(apikey){
+            latestMovies in
+            let movie = latestMovies.MBDBReturn as! MovieDetailedMDB
+            print(movie.title)
+            print(movie.original_title)
+            print(movie.release_date)
+            print(movie.overview)
+            print(movie.budget)
+        }
+```
