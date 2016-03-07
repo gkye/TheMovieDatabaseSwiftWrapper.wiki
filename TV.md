@@ -21,7 +21,7 @@ Get the alternative titles for a specific show ID.
 ```
 Get the content ratings for a specific TV show id.
 ```swift
- TVMDB.content_rating(apikey, tvShowID: 1396){
+ TVMDB.content_ratings(apikey, tvShowID: 1396){
             apiReturn in
             let ratings = apiReturn.MBDBReturn as! [Content_RatingsMDB]
             for rating in ratings {
