@@ -76,6 +76,18 @@ Get the similar TV shows for a specific tv id.
             }
         }
 ```
+Get the list of translations that exist for a TV series. These translations cascade down to the episode level.
+```swift
+  TVMDB.translations(apikey, tvShowID: 1396){
+            apiReturn in
+            let translations = apiReturn.MBDBReturn as! [TranslationsMDB]
+            for translation in translations{
+                print(translation.iso_639_1)
+                print(translation.english_name)
+                print(translation.name)
+            }
+        }
+```
 Get the videos that have been added to a TV series (trailers, opening credits, etc...)
 ```swift
     TVMDB.videos(apikey, tvShowID: 60735, language: "en"){
