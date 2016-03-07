@@ -47,15 +47,16 @@ Get the images (posters and backdrops) for a specific movie id.
             //print(images.backdrops[0].file_path)
         }
 ```
+
 Get the plot keywords for a specific movie id.
 ```swift
-     MovieMDB.keyword(apikey, keywordId: 334, page: 1){
+        MovieMDB.keywords(apikey, movieID: 1721){
             apiReturn in
-            let movie = apiReturn.MBDBReturn as! [MovieMDB]
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
+            let keywords = apiReturn.MBDBReturn as! [KeywordsMDB]
+            for keyword in keywords{
+                print(keyword.id)
+                print(keyword.name)
+            }
         }
 ```
 Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
