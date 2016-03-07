@@ -128,3 +128,15 @@ Get the list of top rated movies. By default, this list will only include movies
             print(movie[0].overview)
         }
 ```
+Get the list of upcoming movies by release date. This list refreshes every day.
+```swift
+ MovieMDB.upcoming(apikey, language: "en"){
+            upcomingMovies in
+            let movie = upcomingMovies.MBDBReturn as! [MovieMDB]
+            print(movie[0].title)
+            print(movie[0].original_title)
+            print(movie[0].release_date)
+            print(movie[0].overview)
+        }
+        
+```
