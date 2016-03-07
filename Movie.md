@@ -94,3 +94,37 @@ Get the latest movie id.
             print(movie.budget)
         }
 ```
+Get the list of movies playing that have been, or are being released this week. This list refreshes every day.
+```swift    
+        MovieMDB.nowplaying(apikey, language: "en", page: 1){
+            nowPlaying in
+            let movie = nowPlaying.MBDBReturn as! [MovieMDB]
+            print(movie[0].title)
+            print(movie[0].original_title)
+            print(movie[0].release_date)
+            print(movie[0].overview)
+        }
+``
+Get the list of popular movies on The Movie Database. This list refreshes every day.
+```swift
+   MovieMDB.popular(apikey, language: "en", page: 1){
+            popularMovies in
+            let movie = popularMovies.MBDBReturn as! [MovieMDB]
+            print(movie[0].title)
+            print(movie[0].original_title)
+            print(movie[0].release_date)
+            print(movie[0].overview)
+        }
+```
+
+Get the list of top rated movies. By default, this list will only include movies that have 50 or more votes. This list refreshes every day.
+```swift
+ MovieMDB.toprated(apikey, language: "en"){
+            topRatedMovies in
+            let movie = topRatedMovies.MBDBReturn as! [MovieMDB]
+            print(movie[0].title)
+            print(movie[0].original_title)
+            print(movie[0].release_date)
+            print(movie[0].overview)
+        }
+```
