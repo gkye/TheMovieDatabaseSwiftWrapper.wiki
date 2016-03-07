@@ -105,7 +105,7 @@ Get the list of movies playing that have been, or are being released this week. 
             print(movie[0].release_date)
             print(movie[0].overview)
         }
-``
+```
 Get the list of popular movies on The Movie Database. This list refreshes every day.
 ```swift
    MovieMDB.popular(apikey, language: "en", page: 1){
