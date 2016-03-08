@@ -2,7 +2,7 @@ Get the primary information about a TV episode by combination of a season and ep
 
 ```swift
         //The flash season 1, episode 3 information
-        TVEpisodesMDB.number(apikey, tvShowId: 60735, seasonNumber: 1, episodeNumber: 3, language: nil){
+        TVEpisodesMDB.episode_number(apikey, tvShowId: 60735, seasonNumber: 1, episodeNumber: 3, language: nil){
             apiReturn in
             let episodes = TVEpisodesMDB.init(results: apiReturn.json!)
             print(episodes.overview)
