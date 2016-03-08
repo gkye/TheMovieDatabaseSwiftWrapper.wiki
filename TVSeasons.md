@@ -1,6 +1,6 @@
 Get the primary information about a TV season by id and its season number
 ```swift
-      TVSeasonsMDB.number(apikey, tvShowId: 1398, seasonNumber: 1, language: "EN"){
+      TVSeasonsMDB.season_number(apikey, tvShowId: 1398, seasonNumber: 1, language: "EN"){
             apiReturn in
             let season = apiReturn.MBDBReturn as! TVSeasonsMDB
             print(season.name)
