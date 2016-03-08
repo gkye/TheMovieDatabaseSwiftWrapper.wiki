@@ -32,14 +32,18 @@ Get the content ratings for a specific TV show id.
 ```
 Get the cast & crew information about a TV series. Just like the website, this information is from the last season of the series.
 ```swift
-        TVMDB.credits(apikey, tvShowID: 871){
+            TVMDB.credits(apikey, tvShowID: 1396){
             apiReturn in
-            let credits = apiReturn.MBDBReturn as! CastCrewMDB
-            for i in credits.cast {
-                print(i.name)
+            let castCrew = apiReturn.MBDBReturn as! TVCreditsMDB
+            for crew in castCrew.crew{
+                print(crew.job)
+                print(crew.name)
+                print(crew.department)
             }
-            for i1 in credits.crew {
-                print(i1.job)
+            for cast in castCrew.cast{
+                print(cast.character)
+                print(cast.name)
+                print(cast.order)
             }
         }
 ```
