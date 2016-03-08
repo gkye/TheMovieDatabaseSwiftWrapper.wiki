@@ -24,14 +24,18 @@ MovieMDB.alternativeTitles(apikey, movieID: 12, country: nil){
 ```
 Get the cast and crew information for a specific movie id.
 ```swift
- MovieMDB.credits(apikey, movieID: 871){
+   MovieMDB.credits(apikey, movieID: 871){
             apiReturn in
-            let credits = apiReturn.MBDBReturn as! CastCrewMDB
-            for i in credits.cast {
-                print(i.cast_id)
+            let credits = apiReturn.MBDBReturn as! MovieCreditsMDB
+            for crew in credits.crew{
+                print(crew.job)
+                print(crew.name)
+                print(crew.department)
             }
-            for i1 in credits.crew {
-                print(i1.job)
+            for cast in credits.cast{
+                print(cast.character)
+                print(cast.name)
+                print(cast.order)
             }
         }
 ```
