@@ -59,6 +59,22 @@ Get the plot keywords for a specific movie id.
             }
         }
 ```
+Get the release dates, certifications and related information by country for a specific movie id.
+
+```swift
+      MovieMDB.release_dates(apikey, movieID: 293660){
+            apiReturn in
+            let releaseDates = apiReturn.MBDBReturn as! [MovieReleaseDatesMDB]
+            for releaseDate in releaseDates{
+                print(releaseDate.iso_3166_1)
+                print(releaseDate.release_dates[0].certification)
+                print(releaseDate.release_dates[0].iso_639_1!) //possible nil value
+                print(releaseDate.release_dates[0].note!) //possible nil value
+                print(releaseDate.release_dates[0].release_date)
+                print(releaseDate.release_dates[0].type)
+            }
+        }
+```
 Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
 ```swift
       MovieMDB.videos(apikey, movieID: 607, language: "en"){
