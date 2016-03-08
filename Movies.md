@@ -71,7 +71,18 @@ Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
             }
         }
 ```
-
+Get the lists that the movie belongs to.
+```swift
+ MovieMDB.list(apikey, movieID: 1396, page: 1, language: "en"){
+            apiReturn in
+            let lists  = apiReturn.MBDBReturn as! [MovieListMDB]
+            for list in lists{
+                print(list.name!)
+                print(list.description)
+                print(list.item_count)
+            }
+        }
+```
 Get the similar movies for a specific movie id.
 ```swift
       MovieMDB.similar(apikey, movieID: 334, page: 1, language: "en"){
