@@ -22,3 +22,15 @@ Get the external ids for a specific person id.
             print(exIds.id)
         }
 ```
+Get the images for a specific person id.
+```swift
+        PersonMDB.images(apikey, personID: 287){
+            apiReturn in
+            let images = apiReturn.MBDBReturn as! [Images_MDB]
+            for image in images{
+                print(image.file_path)
+                print(image.width)
+                print(image.iso_639_1)
+            }
+         }
+```
