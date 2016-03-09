@@ -50,4 +50,4 @@ Get the latest person id.
 
 
 
-///TODO: All popular endpoint, taggedImages, tv & movies credits
+///TODO: popular, taggedImages, tv & movies credits
