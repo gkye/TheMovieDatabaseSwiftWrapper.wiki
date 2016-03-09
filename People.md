@@ -1,0 +1,24 @@
+Get the general person information for a specific id.
+```swift
+   PersonMDB.person_id(apikey, personID: 287){
+            personRtn in
+            let person = personRtn.MBDBReturn as! PersonMDB
+            print(person.name)
+            print(person.also_known_as)
+            print(person.biography)
+            print(person.birthday)
+            print(person.homepage)
+        }
+        
+```
+Get the external ids for a specific person id.
+```swift
+   PersonMDB.externalIDS(apikey, personID: 287){
+            apiReturn in
+            let exIds = apiReturn.MBDBReturn as! ExternalIdsMDB
+            print(exIds.freebase_id)
+            print(exIds.imdb_id)
+            print(exIds.tvrage_id)
+            print(exIds.id)
+        }
+```
