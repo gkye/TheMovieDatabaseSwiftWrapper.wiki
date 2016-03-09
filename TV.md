@@ -47,6 +47,18 @@ Get the cast & crew information about a TV series. Just like the website, this i
             }
         }
 ```
+Get the external ids that we have stored for a TV series.
+```swift
+   TVMDB.externalIDS(apikey, tvShowID: 1396, language: "en"){
+            apiReturn in
+            let exIds = apiReturn.MBDBReturn as! ExternalIdsMDB
+            print(exIds.freebase_id)
+            print(exIds.imdb_id)
+            print(exIds.tvrage_id)
+            print(exIds.id)
+            
+        }
+```
 Get the images (posters and backdrops) for a TV series.
 ```swift
     TVMDB.images(apikey, tvShowID: 60735, language: "en"){
