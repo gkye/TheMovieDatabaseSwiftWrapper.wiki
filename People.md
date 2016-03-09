@@ -34,3 +34,15 @@ Get the images for a specific person id.
             }
          }
 ```
+Get the latest person id.
+```swift
+   PersonMDB.latest(apikey){
+            personRtn in
+            let person = personRtn.MBDBReturn as! PersonMDB
+            print(person.name)
+            print(person.also_known_as)
+            print(person.biography)
+            print(person.birthday)
+            print(person.homepage)
+        }
+```
