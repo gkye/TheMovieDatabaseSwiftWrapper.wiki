@@ -11,11 +11,12 @@
 
 ```swift
         ConfigurationMDB.configuration(apikey){
-            apiReturn in
-            let config = apiReturn.MBDBReturn as! ConfigurationMDB
-            print(config.base_url)
-            print(config.secure_base_url)
-            print(config.backdrop_sizes)
-            print(config.profile_sizes)
+            configs in
+            let configData = configs.configurationData
+            print(configData.base_url)
+            print(configData.secure_base_url)
+            print(configData.backdrop_sizes)
+            print(configData.still_sizes)
+            print(configData.logo_sizes)
         }
 ```
