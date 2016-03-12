@@ -10,13 +10,13 @@
 # Usage
 
 ```swift
-        ConfigurationMDB.configuration(apikey){
-            configs in
-            let configData = configs.configurationData
-            print(configData.base_url)
-            print(configData.secure_base_url)
-            print(configData.backdrop_sizes)
-            print(configData.still_sizes)
-            print(configData.logo_sizes)
-        }
+                ConfigurationMDB.configuration(apikey){
+                    configs in
+                    let configData = configs.data!
+                    print(configData.base_url)
+                    print(configData.secure_base_url)
+                    print(configData.backdrop_sizes)
+                    print(configData.still_sizes)
+                    print(configData.logo_sizes)
+                }
 ```
