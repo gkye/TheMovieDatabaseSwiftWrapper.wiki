@@ -6,12 +6,12 @@
 ## Company Information
 This method is used to retrieve all of the basic information about a company.
 ```swift
-     CompanyMDB.companyInfo(apikey, companyId: 2){
-            data in
-            print(data.companyMDBData?.headquarters)
-            print(data.companyMDBData?.logo_path)
-            print(data.companyMDBData?.homepage)
-            print(data.companyMDBData?.parent_company)
+ CompanyMDB.companyInfo(apikey, companyId: 2){
+            companyData in
+            let data = companyData.data!
+            print(data.headquarters)
+            print(data.logo_path)
+            print(data.parent_company)
         }
 ```
 ## Company Movies
@@ -22,9 +22,9 @@ This method is used to retrieve all of the basic information about a company.
 </tbody></table>
 Get the list of movies associated with a particular company.
 ```swift 
-        CompanyMDB.companyMovies(apikey, companyId: 2, language: "EN", page: 1){
-            data in
-            let companyMovies = data.movieMDBData
+     CompanyMDB.companyMovies(apikey, companyId: 2, language: "EN", page: 1){
+            movieData in
+            let companyMovies = movieData.data
             print(companyMovies?[0].title)
             print(companyMovies?[0].original_title)
             print(companyMovies?[0].release_date)
