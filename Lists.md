@@ -1,9 +1,9 @@
 Get a list by id.
 
 ```swift
-    ListsMDB.lists(apikey, listId: "5316bbcd92514158d20015b5"){
+        ListsMDB.lists(apikey, listId: "5316bbcd92514158d20015b5"){
             apiReturn in
-            let list = apiReturn.MBDBReturn as! ListsMDB
+            let list = apiReturn.data!
             print(list.name)
             print(list.favorite_count)
             print(list.created_by)
