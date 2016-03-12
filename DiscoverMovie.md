@@ -40,30 +40,16 @@ DiscoverMovieMDB.discoverMovies(apikey, sort_by: nil, certification_country: nil
         }
 ```
 
-Discover movies with rating(certification) R certified in US and include movies with rating less than R, sorted by popularity (desc)
-```swift
- Discover.discoverByRating(apikey, discoverType: "movie", certification: "R", certification_country: "CA", 
-ceritfication_lte: "R",  ceritfication_gte: nil, sort_by: DiscoverSortByMovie().popularity_desc, page: nil, language: nil)
-{
-            apiReturn in
-            let movie = apiReturn.MBDBReturn as! [MovieMDB]
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
-```
-
 Discover movies with release dates between 2015-01-01 AND 2015-01-05
 ```swift
-        DiscoverMovie.discoverMovies(apikey, primary_release_date_gte: "2015-01-01",
- primary_release_date_lte: "2015-01-05", language: "EN", page: nil, sort_by: nil){
-            apiReturn in
-            let movie = apiReturn.MBDBReturn as! [MovieMDB]
-            print(movie[5].title)
-            print(movie[5].original_title)
-            print(movie[5].release_date)
-            print(movie[5].overview)
+      DiscoverMovieMDB.discoverMovies(apikey, primary_release_date_gte: "2015-01-01",
+            primary_release_date_lte: "2015-01-05", language: "EN", page: nil, sort_by: nil){
+                apiReturn in
+                let movie = apiReturn.data!
+                print(movie[5].title)
+                print(movie[5].original_title)
+                print(movie[5].release_date)
+                print(movie[5].overview)
         }
 ```
 
