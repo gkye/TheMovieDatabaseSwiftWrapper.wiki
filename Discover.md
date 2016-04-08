@@ -4,7 +4,7 @@ Here are some examples.
 
 ```swift
        //Basic discover query
-        Discover.discover(apikey, discoverType: "tv", language: nil){
+        DiscoverMDB.discover(apikey, discoverType: "tv", language: nil){
             apiReturn in
             let tvshows = apiReturn.MBDBReturn as! [TVMDB]
             print(tvshows[0].name)
@@ -15,7 +15,7 @@ Here are some examples.
 
 ```swift
 //Discover movies sorted by vote average (desc)
-      Discover.discover(apikey, discoverType: "movie", language: nil, sort_by: DiscoverSortByMovie().vote_average_desc, page: nil){
+      DiscoverMDB.discover(apikey, discoverType: "movie", language: nil, sort_by: DiscoverSortByMovie().vote_average_desc, page: nil){
             apiReturn in
             let discoveredMovies = apiReturn.MBDBReturn as! [MovieMDB]
             print(discoveredMovies[0].title)
@@ -27,7 +27,7 @@ Here are some examples.
 Discover movies with genres action OR war, ( `| (pipe)` used to indicate an `OR` query `,` used for an `AND` query.) with Brad Pitt;
 ```swift
     
-        DiscoverMovie.discoverMoviesWith(apikey, with_genres: "\(MovieGenres.Action.rawValue),\(MovieGenres.War.rawValue)", 
+        DiscoverMovieMDB.discoverMoviesWith(apikey, with_genres: "\(MovieGenres.Action.rawValue),\(MovieGenres.War.rawValue)", 
 with_cast: nil, with_crew: nil, with_companies: nil, with_keywords: nil, with_people: "287", with_networks: nil, year: nil, 
 sort_by: DiscoverSortByMovie().popularity_desc, page: 1, language: "EN"){
             apiReturn in
@@ -41,7 +41,7 @@ sort_by: DiscoverSortByMovie().popularity_desc, page: 1, language: "EN"){
 
  Discover Animation and War & Politics shows, language French. Genre ids available in `TVGenre`and `MovieGenre` enums. Also on http://docs.themoviedb.apiary.io/#reference/genres/genretvlist/get and http://docs.themoviedb.apiary.io/#reference/genres/genremovielist/get
 ```swift
-Discover.discover(apikey, discoverType: "tv", language: "fr", sort_by: nil, page: nil, with_genres: "\(TVGenres.Animation.rawValue),\(TVGenres.WarPolitics.rawValue)"){
+DiscoverMDB.discover(apikey, discoverType: "tv", language: "fr", sort_by: nil, page: nil, with_genres: "\(TVGenres.Animation.rawValue),\(TVGenres.WarPolitics.rawValue)"){
             apiReturn in
             if(apiReturn.error == nil){
                 let tvshows = apiReturn.MBDBReturn as! [TVMDB]
@@ -54,7 +54,7 @@ Discover.discover(apikey, discoverType: "tv", language: "fr", sort_by: nil, page
 
  Disocver movies  with genres Crime 80) OR Drama(18) with vote average greater than 5 and vote count greater than 7, sort by vote count desc (Highest to lowest)
 ```swift
-        Discover.discover(apikey, discoverType: "movie", language: "en", sort_by: DiscoverSortBy().popularity_desc,
+        DiscoverMDB.discover(apikey, discoverType: "movie", language: "en", sort_by: DiscoverSortBy().popularity_desc,
  page: 1, with_genres: "\(MovieGenres.Crime.rawValue)|\(MovieGenres.Drama.rawValue)" , vote_average_gte: 7, vote_count_gte: 7){
             apiReturn in
             let movie = apiReturn.MBDBReturn as! [MovieMDB]
