@@ -80,11 +80,11 @@ Get the release dates, certifications and related information by country for a s
 ```
 Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
 ```swift
-      MovieMDB.videos(apikey, movieID: 607, language: "en"){
+        MovieMDB.videos(apikey, movieID: 607, language: "en"){
             apiReturn in
-            let videos = apiReturn.MBDBReturn as! [VideosMDB]
-            for i in videos {
-                print(i.site)
+            let videos = apiReturn.videos
+            for i in videos! {
+            //    print(i.site)
                 print(i.key)
                 print(i.name)
             }
@@ -92,9 +92,9 @@ Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
 ```
 Get the lists that the movie belongs to.
 ```swift
- MovieMDB.list(apikey, movieID: 1396, page: 1, language: "en"){
+      MovieMDB.list(apikey, movieID: 1396, page: 1, language: "en"){
             apiReturn in
-            let lists  = apiReturn.MBDBReturn as! [MovieListMDB]
+            let lists  = apiReturn.list!
             for list in lists{
                 print(list.name!)
                 print(list.description)
