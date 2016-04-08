@@ -41,25 +41,24 @@ Get the cast and crew information for a specific movie id.
 
 Get the images (posters and backdrops) for a specific movie id.
 ```swift
- MovieMDB.images(apikey, movieID: 871, language: "en"){
+MovieMDB.images(apikey, movieID: 871, language: "en"){
             imgs in
-            let images = imgs.MBDBReturn as! ImagesMDB
+            let images = imgs.images!
             print(images.posters[0].file_path)
             //Backdrop & stills might return `nil`
-           // print(images.stills[0].file_path)
+            // print(images.stills[0].file_path)
             //print(images.backdrops[0].file_path)
         }
+
 ```
 
 Get the plot keywords for a specific movie id.
 ```swift
-        MovieMDB.keywords(apikey, movieID: 1721){
+     MovieMDB.keywords(apikey, movieID: 871){
             apiReturn in
-            let keywords = apiReturn.MBDBReturn as! [KeywordsMDB]
-            for keyword in keywords{
-                print(keyword.id)
-                print(keyword.name)
-            }
+            let keywords = apiReturn.keywords
+            print(keywords?[0].id)
+            print(keywords?[0].name)
         }
 ```
 Get the release dates, certifications and related information by country for a specific movie id.
@@ -104,9 +103,9 @@ Get the lists that the movie belongs to.
 ```
 Get the similar movies for a specific movie id.
 ```swift
-      MovieMDB.similar(apikey, movieID: 334, page: 1, language: "en"){
+     MovieMDB.similar(apikey, movieID: 334, page: 1, language: "en"){
             relatedMovies in
-            let movie = relatedMovies.MBDBReturn as! [MovieMDB]
+            let movie = relatedMovies.movie!
             print(movie[0].title)
             print(movie[0].original_title)
             print(movie[0].release_date)
@@ -115,21 +114,24 @@ Get the similar movies for a specific movie id.
 ```
 Get the translations for a specific movie id.
 ```swift
-MovieMDB.translations(apikey, movieID: 1396){
+     MovieMDB.release_dates(apikey, movieID: 293660){
             apiReturn in
-            let translations = apiReturn.MBDBReturn as! [TranslationsMDB]
-            for translation in translations{
-                print(translation.iso_639_1)
-                print(translation.english_name)
-                print(translation.name)
+            let releaseDates = apiReturn.releatedDates!
+            for releaseDate in releaseDates{
+                print(releaseDate.iso_3166_1)
+                print(releaseDate.release_dates[0].certification)
+                print(releaseDate.release_dates[0].iso_639_1) //possible nil value
+                print(releaseDate.release_dates[0].note) //possible nil value
+                print(releaseDate.release_dates[0].release_date)
+                print(releaseDate.release_dates[0].type)
             }
         }
 ```
 Get the latest movie id.
 ```swift
-   MovieMDB.latest(apikey){
+      MovieMDB.latest(apikey){
             latestMovies in
-            let movie = latestMovies.MBDBReturn as! MovieDetailedMDB
+            let movie = latestMovies.moviesDetailed!
             print(movie.title)
             print(movie.original_title)
             print(movie.release_date)
@@ -139,9 +141,9 @@ Get the latest movie id.
 ```
 Get the list of movies playing that have been, or are being released this week. This list refreshes every day.
 ```swift    
-        MovieMDB.nowplaying(apikey, language: "en", page: 1){
+         MovieMDB.nowplaying(apikey, language: "en", page: 1){
             nowPlaying in
-            let movie = nowPlaying.MBDBReturn as! [MovieMDB]
+            let movie = nowPlaying.movie!
             print(movie[0].title)
             print(movie[0].original_title)
             print(movie[0].release_date)
@@ -150,9 +152,9 @@ Get the list of movies playing that have been, or are being released this week. 
 ```
 Get the list of popular movies on The Movie Database. This list refreshes every day.
 ```swift
-   MovieMDB.popular(apikey, language: "en", page: 1){
+    MovieMDB.popular(apikey, language: "en", page: 1){
             popularMovies in
-            let movie = popularMovies.MBDBReturn as! [MovieMDB]
+            let movie = popularMovies.movie!
             print(movie[0].title)
             print(movie[0].original_title)
             print(movie[0].release_date)
@@ -162,9 +164,9 @@ Get the list of popular movies on The Movie Database. This list refreshes every 
 
 Get the list of top rated movies. By default, this list will only include movies that have 50 or more votes. This list refreshes every day.
 ```swift
- MovieMDB.toprated(apikey, language: "en"){
+  MovieMDB.toprated(apikey, language: "en"){
             topRatedMovies in
-            let movie = topRatedMovies.MBDBReturn as! [MovieMDB]
+            let movie = topRatedMovies.movie!
             print(movie[0].title)
             print(movie[0].original_title)
             print(movie[0].release_date)
@@ -173,9 +175,9 @@ Get the list of top rated movies. By default, this list will only include movies
 ```
 Get the list of upcoming movies by release date. This list refreshes every day.
 ```swift
- MovieMDB.upcoming(apikey, language: "en"){
+       MovieMDB.upcoming(apikey, language: "en"){
             upcomingMovies in
-            let movie = upcomingMovies.MBDBReturn as! [MovieMDB]
+            let movie = upcomingMovies.movie!
             print(movie[0].title)
             print(movie[0].original_title)
             print(movie[0].release_date)
