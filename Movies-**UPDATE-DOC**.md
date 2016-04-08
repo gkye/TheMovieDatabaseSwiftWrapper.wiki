@@ -1,32 +1,31 @@
 Get the basic movie information for a specific movie id.
 
 ```swift
-      MovieMDB.movie(apikey, movieID: 7984, language: "en"){
+        MovieMDB.movie(apikey, movieID: 7984, language: "en"){
             apiReturn in
-            let movie = apiReturn.MBDBReturn as! MovieDetailedMDB
+            let movie = apiReturn.data!
             print(movie.title)
             print(movie.revenue)
             print(movie.genres[0].name)
-            print(movie.production_companies[0].name)
-            
+            print(movie.production_companies[0].name)        
         }
+
 ```
 
 Get the alternative titles for a specific movie id.
 ```swift
-MovieMDB.alternativeTitles(apikey, movieID: 12, country: nil){
+    MovieMDB.alternativeTitles(apikey, movieID: 12, country: nil){
             apiReturn in
-            let altTitles = apiReturn.MBDBReturn as! Alternative_TitlesMDB
-            print(apiReturn.json)
+            let altTitles = apiReturn.altTitles!
             print(altTitles.titles[0])
             print(altTitles.id)
         }
 ```
 Get the cast and crew information for a specific movie id.
 ```swift
-   MovieMDB.credits(apikey, movieID: 871){
+       MovieMDB.credits(apikey, movieID: 871){
             apiReturn in
-            let credits = apiReturn.MBDBReturn as! MovieCreditsMDB
+            let credits = apiReturn.credits!
             for crew in credits.crew{
                 print(crew.job)
                 print(crew.name)
