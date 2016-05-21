@@ -127,6 +127,13 @@ Get the translations for a specific movie id.
             }
         }
 ```
+Get the reviews for a particular movie id.
+```swift
+        MovieMDB.reviews(apikey, movieID: 49026, page: 1, language: "en"){
+            data in
+            print(data.reviews?[0].content)
+        }
+```
 Get the latest movie id.
 ```swift
       MovieMDB.latest(apikey){
