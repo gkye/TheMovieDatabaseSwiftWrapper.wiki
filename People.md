@@ -10,6 +10,40 @@ Get the general person information for a specific id.
             print(person.homepage)
         }
 ```
+Get the movie credits for a specific person id.
+```swift
+       PersonMDB.movie_credits(apikey, personID: 1245, language: "en"){
+            credits in
+            let d = credits.data
+            print(d?.cast.count)
+            print(d?.crew.count)
+            print(d?.crew[0].title)
+            print(d?.crew[0].poster_path)
+        }
+```
+Get the TV credits for a specific person id.
+```swift
+        PersonMDB.tv_credits(apikey, personID: 1245, language: "en"){
+            credits in
+            let d = credits.data
+            print(d?.cast.count)
+            print(d?.crew.count)
+            print(d?.cast[0].episode_count)
+            print(d?.cast[0].character)
+            print(d?.cast[0].original_name)
+        }
+```
+Get the combined (movie and TV) credits for a specific person id.
+```swift
+        PersonMDB.combined_credits(apikey, personID: 1245, language: "en"){
+            credits in
+            let d = credits.data
+            print(d?.movieCredits.cast?.count)
+            print(d?.movieCredits.crew?.count)
+            print(d?.tvCredits.cast?.count)
+            print(d?.tvCredits.crew?.count)
+        }
+```
 Get the external ids for a specific person id.
 ```swift
         PersonMDB.externalIDS(apikey, personID: 287){
