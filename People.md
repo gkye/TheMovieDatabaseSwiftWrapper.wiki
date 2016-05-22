@@ -90,8 +90,13 @@ Get the latest person id.
             print(person.homepage)
         }
 ```
-
-
-
-
-///TODO: popular, taggedImages, tv & movies credits
+Get the list of popular people on The Movie Database. This list refreshes every day.
+```swift
+        PersonMDB.popular(apikey, page: 1){
+            ppl in
+            let data = ppl.data
+            print(data?[0].name)
+            print(data?[0].known_for.tvShows?.count)
+            print(data?[0].known_for.movies?.count)
+        }
+```
