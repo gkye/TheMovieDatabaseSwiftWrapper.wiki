@@ -67,6 +67,17 @@ Get the images for a specific person id.
             }
         }
 ```
+ Get the images that have been tagged with a specific person id. Will return all of the image results with a media object mapped for each image.
+```swift
+        PersonMDB.tagged_images(apikey, personID: 1245, page: 2){
+            imgs in
+            let data = imgs.data
+            print(data?.movieImages.count)
+            print(data?.tvImages.count)
+            print(data?.movieImages[0].file_path)
+            print(data?.movieImages[0].media.overview)
+        }
+```
 Get the latest person id.
 ```swift  
         PersonMDB.latest(apikey){
