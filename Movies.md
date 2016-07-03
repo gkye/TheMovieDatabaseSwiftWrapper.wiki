@@ -193,4 +193,15 @@ Get the list of upcoming movies by release date. This list refreshes every day.
         
 ```
 
-# TODO: Release_dates, translations, rating, changes?
+### Append to response (Retrieve multiple movie object with one request). Object must be manually initialized using the `JSON` returned.
+```swift
+    var videos: [VideosMDB]?
+    var reviews: [MovieReviewsMDB]?
+    MovieMDB.movieAppendTo(apikey, movieID: 49026, append_to: ["videos", "reviews"]){
+      data in
+      if let json = data.json{
+        videos = VideosMDB.initialize(json: json["videos"]["results"])
+        reviews = MovieReviewsMDB.initialize(json: json["reviews"]["results"])
+      }
+    }
+```
