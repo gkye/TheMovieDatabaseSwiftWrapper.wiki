@@ -41,13 +41,14 @@ Here are some examples.
 
  Disocver movies  with genres Crime 80) OR Drama(18) with vote average greater than 5 and vote count greater than 7, sort by vote count desc (Highest to lowest)
 ```swift
-        DiscoverMDB.discover(apikey, discoverType: "movie", language: "en", sort_by: DiscoverSortBy().popularity_desc,
- page: 1, with_genres: "\(MovieGenres.Crime.rawValue)|\(MovieGenres.Drama.rawValue)" , vote_average_gte: 7, vote_count_gte: 7){
-            apiReturn in
-            let movie = apiReturn.MBDBReturn as! [MovieMDB]
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
+
+    DiscoverMDB.discover(apikey: apikey, discoverType: "movie", language: "en", page: 1,sort_by: DiscoverSortBy.popularity_desc.rawValue, vote_average_gte: 7 , vote_count_gte: 7, with_genres: "\(MovieGenres.Crime.rawValue)|\(MovieGenres.Drama.rawValue)"){
+      data, movie, tv in
+      if let movie = movie{
+        print(movie[0].title)
+        print(movie[0].original_title)
+        print(movie[0].release_date)
+        print(movie[0].overview)
+      }
+    }
 ```
