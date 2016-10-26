@@ -1,12 +1,13 @@
 Get the primary information about a TV season by id and its season number
 ```swift
-      TVSeasonsMDB.season_number(apikey, tvShowId: 1398, seasonNumber: 1, language: "EN"){
-            apiReturn in
-            let season = apiReturn.MBDBReturn as! TVSeasonsMDB
-            print(season.name)
-            print(season.overview)
-            print(season.episodes[0].name)
-        }
+         TVSeasonsMDB.season_number(apikey, tvShowId: 1398, seasonNumber: 1, language: "EN"){
+      apiReturn, tvSeason in
+      if let season = tvSeason{
+        print(season.name)
+        print(season.overview)
+        print(season.episodes[0].name)
+      }
+    }
 ```
 
 Get the cast and crew credits for a TV show by id and its season number.
