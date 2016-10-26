@@ -12,24 +12,26 @@
 ## Collection Information
 <p>Get the basic collection information for a specific collection id. You can get the ID needed for this method by making a <a href="#get-%2F3%2Fmovie%2F%7Bid%7D">/movie/{id}</a> request and paying attention to the <code>belongs_to_collection</code> hash.</p>
 ```swift
-       CollectionMDB.Collection(apikey, collectionId: 10, language: "en"){
-                    collectionData in
-                   let data = collectionData.data!
-                    print(data.overview)
-                    print(data.name)
-                    print(data.collectionItems[0].original_title)
-                    print(data.collectionItems[0].overview)
-                }
+    CollectionMDB.collection(apikey, collectionId: 10, language: "en"){
+      data, collectionData in
+      if let collectionData = collectionData{
+        print(collectionData.overview)
+        print(collectionData.name)
+        print(collectionData.collectionItems[0].original_title)
+        print(collectionData.collectionItems[0].overview)
+      }
+    }
 ```
 
 ## Collection Images
 Get all of the images for a particular collection by collection id.
 ```swift
-    CollectionMDB.CollectionImages(apikey, collectionId: 10, language: "en"){
-            collectionData in
-            let data = collectionData.data
-            print(data?.posters[0].file_path)
-            //print(data?.stills[0].file_path)
-            print(data?.backdrops[0].file_path)
-        }
+        CollectionMDB.collectionImages(apikey, collectionId: 10, language: "en"){
+      data, collectionData in
+      if let collectionData = collectionData{
+        print(collectionData.posters[0].file_path)
+        //print(data?.stills[0].file_path)
+        print(collectionData.backdrops[0].file_path)
+      }
+    }
 ```
