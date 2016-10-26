@@ -15,7 +15,7 @@ Get the list of movie OR tv genres
 Get the list of movies for a particular genre by id. By default, only movies with 10 or more votes are included.
 ```swift
 //Get all Western(37) movies, exclude adult movies
-    GenresMDB.genre_movies(apikey, genreId: 37, include_all_movies: true, include_adult_movies: false, language: "EN"){
+    GenresMDB.genre_movies(apikey, genreId: 37, include_adult_movies: false, language: "EN"){
       apiReturn, movies in
       if let movie = movies{
         print(movie[0].title)
