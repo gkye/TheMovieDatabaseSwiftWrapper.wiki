@@ -10,12 +10,13 @@ The supported external sources for each object are as follows:
 http://docs.themoviedb.apiary.io/#reference/find/findid/get
 ```swift
 FindMDB.find(apikey, id: "nm0644022", external_source: .imdb_id){
-            rlts in
-            print(rlts.data?.movie_results.count)
-            print(rlts.data?.person_results?.count)
-            print(rlts.data?.tv_episode_results.count)
-            print(rlts.data?.tv_results.count)
-            print(rlts.data?.tv_season_results.count)
-            
-        }
+      clientData, results in
+      if let results = results{
+        print(results.movie_results.count)
+        print(results.person_results?.count)
+        print(results.tv_episode_results.count)
+        print(results.tv_results.count)
+        print(results.tv_season_results.count)
+      }
+    }
 ```
