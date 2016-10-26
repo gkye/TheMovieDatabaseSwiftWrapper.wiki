@@ -119,96 +119,85 @@ Get the similar movies for a specific movie id.
       }
     }
 ```
-Get the translations for a specific movie id.
-```swift
-     MovieMDB.release_dates(apikey, movieID: 293660){
-            apiReturn in
-            let releaseDates = apiReturn.releatedDates!
-            for releaseDate in releaseDates{
-                print(releaseDate.iso_3166_1)
-                print(releaseDate.release_dates[0].certification)
-                print(releaseDate.release_dates[0].iso_639_1) //possible nil value
-                print(releaseDate.release_dates[0].note) //possible nil value
-                print(releaseDate.release_dates[0].release_date)
-                print(releaseDate.release_dates[0].type)
-            }
-        }
-```
 Get the reviews for a particular movie id.
 ```swift
-        MovieMDB.reviews(apikey, movieID: 49026, page: 1, language: "en"){
-            data in
-            print(data.reviews?[0].content)
-        }
+    MovieMDB.reviews(apikey, movieID: 49026, page: 1, language: "en"){
+      data, reviews in
+      print(reviews?[0].content)
+    }
 ```
 Get the latest movie id.
 ```swift
-      MovieMDB.latest(apikey){
-            latestMovies in
-            let movie = latestMovies.moviesDetailed!
-            print(movie.title)
-            print(movie.original_title)
-            print(movie.release_date)
-            print(movie.overview)
-            print(movie.budget)
-        }
+         MovieMDB.latest(apikey){
+      data, latestMovies in
+      if let movie = latestMovies{
+        print(movie.title)
+        print(movie.original_title)
+        print(movie.release_date)
+        print(movie.overview)
+        print(movie.budget)
+      }
+    }
 ```
 Get the list of movies playing that have been, or are being released this week. This list refreshes every day.
 ```swift    
          MovieMDB.nowplaying(apikey, language: "en", page: 1){
-            nowPlaying in
-            let movie = nowPlaying.movie!
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
+      data, nowPlaying in
+      if let movie = nowPlaying{
+        print(movie[0].title)
+        print(movie[0].original_title)
+        print(movie[0].release_date)
+        print(movie[0].overview)
+      }
+    }
 ```
 Get the list of popular movies on The Movie Database. This list refreshes every day.
 ```swift
     MovieMDB.popular(apikey, language: "en", page: 1){
-            popularMovies in
-            let movie = popularMovies.movie!
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
+      data, popularMovies in
+      if let movie = popularMovies{
+        print(movie[0].title)
+        print(movie[0].original_title)
+        print(movie[0].release_date)
+        print(movie[0].overview)
+      }
+    }
 ```
 
 Get the list of top rated movies. By default, this list will only include movies that have 50 or more votes. This list refreshes every day.
 ```swift
-  MovieMDB.toprated(apikey, language: "en"){
-            topRatedMovies in
-            let movie = topRatedMovies.movie!
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
+    MovieMDB.toprated(apikey, language: "en", page: 1){
+      data, topRatedMovies in
+      if let movie = topRatedMovies{
+        print(movie[0].title)
+        print(movie[0].original_title)
+        print(movie[0].release_date)
+        print(movie[0].overview)
+      }
+    }
 ```
 Get the list of upcoming movies by release date. This list refreshes every day.
 ```swift
-       MovieMDB.upcoming(apikey, language: "en"){
-            upcomingMovies in
-            let movie = upcomingMovies.movie!
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
-        
+    MovieMDB.upcoming(apikey, page: 1, language: "en"){
+      data, upcomingMovies in
+      if let movie = upcomingMovies{
+        print(movie[0].title)
+        print(movie[0].original_title)
+        print(movie[0].release_date)
+        print(movie[0].overview)
+      }
+    }   
 ```
 
 ### Append to response (Retrieve multiple movie object with one request). Object must be manually initialized using the `JSON` returned.
 ```swift
-    var videos: [VideosMDB]?
-    var reviews: [MovieReviewsMDB]?
-    MovieMDB.movieAppendTo(apikey, movieID: 49026, append_to: ["videos", "reviews"]){
-      data in
-      if let json = data.json{
+     MovieMDB.movieAppendTo(apikey, movieID: 49026, append_to: ["videos", "reviews"]){
+      clientReturn, movie, json in
+      if let json = json{
         videos = VideosMDB.initialize(json: json["videos"]["results"])
         reviews = MovieReviewsMDB.initialize(json: json["reviews"]["results"])
       }
+      print(videos?.count)
+      print(reviews?.count)
     }
 ```
