@@ -2,7 +2,7 @@ _DiscoverMovie ->returns [MovieMDB]_
 
 Basic discover movie query
 ```swift
-    DiscoverMovieMDB.discoverMovies(apikey: apikey, language: "EN", page: 1, sort_by: DiscoverSortByMovie.popularity_desc.rawValue){ data, movieArr in
+    DiscoverMovieMDB.discoverMovies(apikey: apikey, language: "EN", page: 1, sort_by: DiscoverSortByMovie.popularity_desc){ data, movieArr in
       if let movieArr = movieArr{
         print(movieArr[0].title)
         print(movieArr[0].original_title)
@@ -14,7 +14,7 @@ Basic discover movie query
 
 Discover movies with genres action OR war. (`| (pipe)` used to indicate an `OR` query `,` used for an `AND` query) with Brad Pitt;
 ```swift
-    DiscoverMovieMDB.discoverMoviesWith(apikey, with_genres: "\(MovieGenres.Action.rawValue),\(MovieGenres.War.rawValue)", with_cast: nil, with_crew: nil, with_companies: nil, with_keywords: nil,with_people: "287", with_networks: nil, year: nil, sort_by: DiscoverSortByMovie.popularity_desc.rawValue, page: 1, language: "EN"){
+    DiscoverMovieMDB.discoverMoviesWith(apikey, with_genres: "\(MovieGenres.Action.rawValue),\(MovieGenres.War.rawValue)", with_cast: nil, with_crew: nil, with_companies: nil, with_keywords: nil,with_people: "287", with_networks: nil, year: nil, sort_by: DiscoverSortByMovie.popularity_desc, page: 1, language: "EN"){
       data, movieArr  in
       if let movieArr = movieArr{
         print(movieArr[0].title)
