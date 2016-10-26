@@ -1,116 +1,123 @@
 Get the basic movie information for a specific movie id.
 
 ```swift
-        MovieMDB.movie(apikey, movieID: 7984, language: "en"){
-            apiReturn in
-            let movie = apiReturn.data!
-            print(movie.title)
-            print(movie.revenue)
-            print(movie.genres[0].name)
-            print(movie.production_companies[0].name)        
-        }
-
+    MovieMDB.movie(apikey, movieID: 7984, language: "en"){
+      apiReturn, movie in
+      if let movie = movie{
+        print(movie.title)
+        print(movie.revenue)
+        print(movie.genres[0].name)
+        print(movie.production_companies?[0].name)
+      }
+    }
 ```
 
 Get the alternative titles for a specific movie id.
 ```swift
     MovieMDB.alternativeTitles(apikey, movieID: 12, country: nil){
-            apiReturn in
-            let altTitles = apiReturn.altTitles!
-            print(altTitles.titles[0])
-            print(altTitles.id)
-        }
+      apiReturn, altTitles in
+      if let altTitles = altTitles{
+        print(altTitles.titles[0])
+        print(altTitles.id)
+      }
+    }
 ```
 Get the cast and crew information for a specific movie id.
 ```swift
        MovieMDB.credits(apikey, movieID: 871){
-            apiReturn in
-            let credits = apiReturn.credits!
-            for crew in credits.crew{
-                print(crew.job)
-                print(crew.name)
-                print(crew.department)
-            }
-            for cast in credits.cast{
-                print(cast.character)
-                print(cast.name)
-                print(cast.order)
-            }
+      apiReturn, credits in
+      if let credits = credits{
+        for crew in credits.crew{
+          print(crew.job)
+          print(crew.name)
+          print(crew.department)
         }
+        for cast in credits.cast{
+          print(cast.character)
+          print(cast.name)
+          print(cast.order)
+        }
+      }
+    }
 ```
 
 Get the images (posters and backdrops) for a specific movie id.
 ```swift
-MovieMDB.images(apikey, movieID: 871, language: "en"){
-            imgs in
-            let images = imgs.images!
-            print(images.posters[0].file_path)
-            //Backdrop & stills might return `nil`
-            // print(images.stills[0].file_path)
-            //print(images.backdrops[0].file_path)
-        }
-
+    MovieMDB.images(apikey, movieID: 871, language: "en"){
+      data, imgs in
+      if let images = imgs{
+        print(images.posters[0].file_path)
+        //Backdrop & stills might return `nil`
+        // print(images.stills[0].file_path)
+        //print(images.backdrops[0].file_path)
+      }
+    }
 ```
 
 Get the plot keywords for a specific movie id.
 ```swift
-     MovieMDB.keywords(apikey, movieID: 871){
-            apiReturn in
-            let keywords = apiReturn.keywords
-            print(keywords?[0].id)
-            print(keywords?[0].name)
-        }
+    MovieMDB.keywords(apikey, movieID: 871){
+      apiReturn, keywords in
+      if let keywords = keywords{
+      print(keywords[0].id)
+      print(keywords[0].name)
+      }
+    }
 ```
 Get the release dates, certifications and related information by country for a specific movie id.
 
 ```swift
-      MovieMDB.release_dates(apikey, movieID: 293660){
-            apiReturn in
-            let releaseDates = apiReturn.MBDBReturn as! [MovieReleaseDatesMDB]
-            for releaseDate in releaseDates{
-                print(releaseDate.iso_3166_1)
-                print(releaseDate.release_dates[0].certification)
-                print(releaseDate.release_dates[0].iso_639_1!) //possible nil value
-                print(releaseDate.release_dates[0].note!) //possible nil value
-                print(releaseDate.release_dates[0].release_date)
-                print(releaseDate.release_dates[0].type)
-            }
+         MovieMDB.release_dates(apikey, movieID: 293660){
+      apiReturn, dates in
+      if let releaseDates = dates{
+        for releaseDate in releaseDates{
+          print(releaseDate.iso_3166_1)
+          print(releaseDate.release_dates[0].certification)
+          print(releaseDate.release_dates[0].iso_639_1!) //possible nil value
+          print(releaseDate.release_dates[0].note!) //possible nil value
+          print(releaseDate.release_dates[0].release_date)
+          print(releaseDate.release_dates[0].type)
         }
+      }
+    }
 ```
 Get the videos (trailers, teasers, clips, etc...) for a specific movie id.
 ```swift
-        MovieMDB.videos(apikey, movieID: 607, language: "en"){
-            apiReturn in
-            let videos = apiReturn.videos
-            for i in videos! {
-            //    print(i.site)
-                print(i.key)
-                print(i.name)
-            }
+         MovieMDB.videos(apikey, movieID: 607, language: "en"){
+      apiReturn, videos in
+      if let videos = videos{
+        for i in videos {
+          //    print(i.site)
+          print(i.key)
+          print(i.name)
         }
+      }
+    }
 ```
 Get the lists that the movie belongs to.
 ```swift
-      MovieMDB.list(apikey, movieID: 1396, page: 1, language: "en"){
-            apiReturn in
-            let lists  = apiReturn.list!
-            for list in lists{
-                print(list.name!)
-                print(list.description)
-                print(list.item_count)
-            }
+          MovieMDB.list(apikey, movieID: 1396, page: 1, language: "en"){
+      apiReturn, lists in
+      if let lists  = lists{
+        for list in lists{
+          print(list.name!)
+          print(list.description)
+          print(list.item_count)
         }
+      }
+    }
 ```
 Get the similar movies for a specific movie id.
 ```swift
-     MovieMDB.similar(apikey, movieID: 334, page: 1, language: "en"){
-            relatedMovies in
-            let movie = relatedMovies.movie!
-            print(movie[0].title)
-            print(movie[0].original_title)
-            print(movie[0].release_date)
-            print(movie[0].overview)
-        }
+        MovieMDB.similar(apikey, movieID: 334, page: 1, language: "en"){
+      data, relatedMovies in
+      if let movie = relatedMovies{
+        print(movie[0].title)
+        print(movie[0].original_title)
+        print(movie[0].release_date)
+        print(movie[0].overview)
+      }
+    }
 ```
 Get the translations for a specific movie id.
 ```swift
