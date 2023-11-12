@@ -7,7 +7,7 @@
 
 ##Usage
 
-1. Get an API key-> <a href="themoviedb.org">themoviedb.org</a>
+1. Get an API key-> <a href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a>
 <blockquote>
 <p>"A TMDb user account is required to request an API key."*</p>
 </blockquote>
